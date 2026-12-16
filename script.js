@@ -697,8 +697,9 @@ function mobileLoop() {
       mobileTrack.style.transform = `translateY(${Math.round(center - mobileLogicOffset * mobileItemH)}px)`;
     }
     const ai = getMobileActiveIndex(mobileLogicOffset);
+    const activeSlot = Math.round(mobileLogicOffset);
     counterNum.textContent = String(ai + 1).padStart(2, '0');
-    if (mobileItems.length) mobileItems.forEach((el, i) => el.classList.toggle('active', (i % total) === ai));
+    if (mobileItems.length) mobileItems.forEach((el, i) => el.classList.toggle('active', i === activeSlot));
   }
   requestAnimationFrame(mobileLoop);
 }
@@ -762,6 +763,7 @@ document.fonts.ready.then(() => {
 
   if (isMobile && mobileItems.length) {
     readMobileItemHeight();
+    showMobileImage(getMobileActiveIndex(mobileLogicOffset));
   }
 });
 
